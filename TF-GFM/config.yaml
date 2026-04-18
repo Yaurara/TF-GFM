@@ -1,0 +1,49 @@
+gpu: 0
+seed: 0
+save_name: "MVM.pkl"
+
+combinetype: "mul"
+encoder_type: "gcn"
+hid_units: 256
+layer_num: 3
+unify_dim: 64
+sparse: true
+LP: false
+k_num: 5
+
+
+min_k: 3
+max_k: 50
+
+
+energy_threshold: 0.8
+
+
+epochs: 5000
+lr: 0.001
+l2_coef: 0.0
+drop_out: 0
+mask_rate: 0.2
+patience: 50
+dataset_names: [ "Cora", "CiteSeer", "cornell", "Photo", "CS", "Actor" ]
+
+
+downstream_lr: 0.001
+downstream_wd: 0
+few_shot_num: [ 1 ]
+test_datasets: [
+    "PubMed",
+    "WikiCS",
+    "FacebookPage",
+    "Computers",
+    "Physics",
+    "ogbn_arxiv",
+    "Flickr",
+    "chameleon",
+]
+seed_num: 50
+fine_tuning_epochs: 400
+
+
+log_dir: "./logs"
+log_level: "INFO"
