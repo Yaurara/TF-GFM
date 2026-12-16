@@ -25,9 +25,14 @@ def generate_fewshot_splits(
     num_classes = len(np.unique(labels))
     print(f"[Info] Classes: {num_classes}, Samples: {len(labels)}")
 
-
-    class_indices = {c: np.where(labels == c)[0] for c in range(num_classes)}
-
+    num_nodes = len(labels)
+    
+    valid_indices = np.arange(1000, num_nodes - 1000)
+    
+    class_indices = {
+        c: valid_indices[labels[valid_indices] == c]
+        for c in range(num_classes)
+    }
 
     base_dir = os.path.join(output_root, dataset_name)
     os.makedirs(base_dir, exist_ok=True)
